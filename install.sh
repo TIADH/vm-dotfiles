@@ -21,14 +21,15 @@ set_default_shell() {
 install_omz() {
     echo "Installing ohmyzsh"
 
-    sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+    RUNZSH=no CHSH=no KEEP_ZSHRC=yes sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 }
 
 install_zsh_vi_mode() {
     echo "Installing zsh-vi-mode as an omz plugin"
 
+    local zsh_custom="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}"
     git clone https://github.com/jeffreytse/zsh-vi-mode \
-      "$ZSH_CUSTOM/plugins/zsh-vi-mode"
+      "$zsh_custom/plugins/zsh-vi-mode"
 }
 
 copy_config() {
@@ -46,9 +47,8 @@ copy_config() {
 install_mise() {
     echo "Installing mise"
 
-    curl -fsSL https://mise.run | sh
-    zsh -c "mise install"
-    zsh -c "misecompsync --new-only --shell zsh"
+    curl -fsSL https://mise.run/zsh | sh
+    zsh -ic "mise install"
 }
 
 install_docker() {
@@ -76,13 +76,20 @@ Signed-By: /etc/apt/keyrings/docker.asc" | sudo tee /etc/apt/sources.list.d/dock
     echo "Docker installed. Log out and back in for the docker group to take effect."
 }
 
+install_lazyvim() {
+    echo "Installing LazyVim"
+
+    git clone https://github.com/LazyVim/starter ~/.config/nvim
+    rm -rf ~/.config/nvim/.git
+}
+
 main() {
     install_zsh
     set_default_shell
-    install_omz
-    install_zsh_vi_mode
     copy_config
     install_mise
+    install_omz
+    install_zsh_vi_mode
     install_docker
 }
 

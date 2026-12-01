@@ -4,7 +4,7 @@ fpath=(${XDG_DATA_HOME:-$HOME/.local/share}/mise-completions/zsh $HOME/.zfunc $f
 
 export ZSH="$HOME/.oh-my-zsh"
 export EDITOR=nvim
-export PATH="/home/ubuntu/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 
 ZSH_THEME="robbyrussell"
 
@@ -19,7 +19,4 @@ source $ZSH/oh-my-zsh.sh
 alias la='ls -A'
 alias n='nvim'
 alias g='git'
-alias cm='sigil commit -c'
 alias j='just'
-
-eval "$(/home/ubuntu/.local/bin/mise activate zsh)" # added by https://mise.run/zsh
