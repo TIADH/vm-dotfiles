@@ -1,0 +1,18 @@
+[tools]
+flutter = "latest"
+gh = "latest"
+"github:alltuner/mise-completions-sync" = "latest"
+go = "latest"
+golangci-lint = "latest"
+jq = "latest"
+just = "latest"
+node = "latest"
+opencode = "latest"
+pnpm = "latest"
+ripgrep = "latest"
+rust = "latest"
+uv = "latest"
+yq = "latest"
+
+[hooks]
+postinstall = "misecompsync --new-only --shell zsh"
